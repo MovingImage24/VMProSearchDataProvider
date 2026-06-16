@@ -14,25 +14,12 @@ use MovingImage\DataProvider\Wrapper\Video;
  */
 class VideoManagerProSearch implements DataProviderInterface
 {
-    /**
-     * @var ApiClientInterface
-     */
-    private $apiClient;
-
-    /**
-     * VideoManagerPro constructor.
-     *
-     * @param ApiClientInterface $apiClient
-     */
-    public function __construct(ApiClientInterface $apiClient)
-    {
-        $this->apiClient = $apiClient;
+    public function __construct(
+        private readonly ApiClientInterface $apiClient,
+    ) {
     }
 
-    /*
-     * @param array $options
-     */
-    protected function searchVideos(array $options)
+    protected function searchVideos(array $options): mixed
     {
         return $this->apiClient->searchVideos($options['vm_id'], $this->createVideosRequestParameters($options));
     }
@@ -40,7 +27,7 @@ class VideoManagerProSearch implements DataProviderInterface
     /**
      * {@inheritdoc}
      */
-    public function getAll(array $options)
+    public function getAll(array $options): array
     {
         return $this->searchVideos($options)->getVideos();
     }
@@ -48,7 +35,7 @@ class VideoManagerProSearch implements DataProviderInterface
     /**
      * {@inheritdoc}
      */
-    public function getOne(array $options)
+    public function getOne(array $options): ?Video
     {
         $options['limit'] = 1;
 
@@ -65,24 +52,15 @@ class VideoManagerProSearch implements DataProviderInterface
         return new Video($video, $embedCode);
     }
 
-    /**
-     * @param array $options
-     *
-     * @return int
-     */
-    public function getCount(array $options)
+    public function getCount(array $options): int
     {
         return $this->searchVideos($options)->getTotalCount();
     }
 
     /**
      * Converts array into VideosRequestParameters.
-     *
-     * @param array $options
-     *
-     * @return VideosRequestParameters
      */
-    private function createVideosRequestParameters(array $options)
+    private function createVideosRequestParameters(array $options): VideosRequestParameters
     {
         $parameters = new VideosRequestParameters();
 

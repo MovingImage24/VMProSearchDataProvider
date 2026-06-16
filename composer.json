@@ -14,10 +14,10 @@
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
-  "require": {    
+  "require": {
+    "php": ">=8.5",
     "movingimage/data-provider": "dev-master",
-    "movingimage/vmpro-api-client": "dev-master",
-    "phpunit/phpunit": "^4.5 || ^5.0"
+    "movingimage/vmpro-api-client": "dev-master"
   },
   "autoload": {
     "psr-4": {
@@ -26,10 +26,11 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "MovingImage\\DataProvider\\Tests\\": "lib/DataProvider"
+      "MovingImage\\DataProvider\\Tests\\": "tests/DataProvider"
     }
   },
   "require-dev": {
+    "phpunit/phpunit": "^12.0",
     "movingimage/style-checker": "dev-master"
   }
 }
